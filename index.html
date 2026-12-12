@@ -423,7 +423,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState=
 // paused is a mic session or a focus grab; the resume button is the way in.
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && wantPlay && audio.paused && !userPause){ setResume(true); } });
 window.addEventListener("online", ()=>{ if(wantPlay && audio.paused && !userPause){ setTimeout(attemptPlay, 600); } });
-const UPDATED = "2026-11-20 v134";      // page version: only moves when behavior changes. v113-test merged from testrepo; main carries its own stamp, no -test suffix
+const UPDATED = "2026-12-12 v137";      // page version: only moves when behavior changes. v113-test merged from testrepo; main carries its own stamp, no -test suffix      // page version: only moves when behavior changes. v113-test merged from testrepo; main carries its own stamp, no -test suffix
 const DATA_UPDATED = "track list updated 2026-11-05"; // v100-test: data label is separate from the page version — adds never bump the version
 const LS = "hilands_radio_stars_v1", LSS = "hilands_radio_saved_v1", LSK = "hilands_radio_kindfix_v1", LSL = "hilands_radio_lane_v1", LSU = "hilands_radio_unsorted_v1", LSV = "hilands_radio_votes_v1", LSP = "hilands_radio_plays_v1", LSPM = "hilands_radio_plmode_v1", PSORT_KEY = "hilands_radio_plsort_v1",
       LSG = "hilands_radio_global_v1", LSMIG = "hilands_radio_migrated_v3", LDUR = "hilands_radio_dursave_v1", LSDEAD = "hilands_radio_dead_v1";
@@ -1421,16 +1421,20 @@ elTitle.textContent="Press play to start the shuffle.";
 elMaker.textContent="Hilands Radio"; elLink.innerHTML="";
 
 /* wave strip: real loudness envelope of the actual track.
-   Envelopes are precomputed at crawl time into env.json (same origin); the runtime proxy is only a fallback. */
-const VIZ_PROXYS=["https://wrenquire--b8b53342cdd311f19b871607ee4eb77e.web.val.run/?u="];
+   Envelopes are precomputed into env.json (same origin). v137: env.json covers every row in
+   tracks.json (2,160/2,160), so the runtime fetch is only a path for rows hand-added later.
+   The Val Town proxy list is empty — that service shuts down Jan 10, 2027 — so a late row
+   first tries a direct CORS fetch, then falls through to nothing: the strip shows
+   "no envelope yet" and playback is untouched. */
+const VIZ_PROXYS=[];
 let VIZ_PROXY=null, vizFail="", ENV={};
 const ENV_URL="https://pub-a941bfd863a24f91a60e6c4979c18a84.r2.dev/pi-sandbox-uploads/369585700275752960/2026-10-23/1792764933747-2df4ce74-950a-4173-8564-2943f069fc0a-env.json";
 fetch("env.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ if(j) ENV=j; })
   .catch(()=>fetch(ENV_URL).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ if(j) ENV=j; }).catch(()=>{}));
 async function fetchEnvAudio(t){
   if(ENV[t.id]) return ENV[t.id];
-  const u=encodeURIComponent(t.audio);
-  for(const p of VIZ_PROXYS){ try{ const r=await fetch(p+u); if(r.ok){ VIZ_PROXY=p; return await r.arrayBuffer(); } vizFail="proxy "+r.status; }catch(e){ vizFail="proxy blocked"; } }
+  try{ const r=await fetch(t.audio); if(r.ok){ VIZ_PROXY="direct"; return await r.arrayBuffer(); } vizFail="direct "+r.status; }catch(e){ vizFail="direct blocked"; }
+  for(const p of VIZ_PROXYS){ try{ const r=await fetch(p+encodeURIComponent(t.audio)); if(r.ok){ VIZ_PROXY=p; return await r.arrayBuffer(); } vizFail="proxy "+r.status; }catch(e){ vizFail="proxy blocked"; } }
   return null;
 }
 const elViz=document.getElementById("viz"); const vctx=elViz?elViz.getContext("2d"):null;

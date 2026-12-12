@@ -124,3 +124,12 @@ Owner ask: show how engaged a song has been, as information only, not feeding th
 - Play = got past the **halfway** point. 30% was offered first and the owner shot it down with the right argument: passing the skip line is a bounce, not a play. Halfway is past any intro and before any tail, so a taper or the crossfade can't decide the count.
 - New counter `p.r` next to the existing `p` (played at 5s, used by the skip factor). The weighting is untouched on purpose: this is read-only information.
 - No "finished" count shipped. A finish punishes generated tails and people who skip out of an outro.
+
+## v137 — 2026-12-12 — wave envelopes complete, Val Town proxy retired
+env.json now covers every row in tracks.json: 199 missing envelopes computed locally with the
+same RMS/0.7 algorithm as the original precompute (0 ffmpeg failures), merged, pushed. The
+runtime proxy list (wrenquire--b8b53342...web.val.run) is emptied ahead of Val Town's Jan 10,
+2027 shutdown, so the page no longer depends on a service that is dying. A row added by hand
+later tries a direct CORS fetch for its envelope and degrades to "no envelope yet" if the
+host blocks it — playback unaffected either way. env.json is data, same origin, no size or
+cache change needed (sw.js is network-first).
