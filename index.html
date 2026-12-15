@@ -571,10 +571,13 @@ function show(){
   { const gl=document.getElementById("gline"), g=glob[t.id], pr=(playsOf(t).r||0);
     let txt="";
     if(g && g.n>0) txt="\u2605 "+(Math.round(g.a*10)/10)+" \u00b7 "+g.n+(g.n===1?" rating":" ratings");
-    if(pr>0) txt += (txt?" \u00b7 ":"")+pr+(pr===1?" play":" plays");
+    // v138 (Orion's note 1): the counter stops being tooltip-only. Scope printed on the
+    // line, the halfway rule printed beside it, and zero is a line, not a blank gap.
+    if(pr>0) txt += (txt?" \u00b7 ":"")+pr+(pr===1?" play":" plays")+" on this device \u00b7 counted past halfway";
+    else txt += (txt?" \u00b7 ":"")+"no plays on this device yet \u00b7 a play counts past halfway";
     gl.textContent = txt;
     gl.title = (g&&g.n>0 ? ("average of "+g.n+(g.n===1?" device":" devices")+". ") : "")
-      + "plays are counted on this device, once a track gets past its halfway point."; }
+      + "The play count is this device's own, kept in this browser. A track counts one play once it gets past its halfway point; leaving before that counts nothing."; }
   var on=saved.indexOf(t.id)>=0; elSave.classList.toggle("on",on); elSave.textContent=on?"\u2665 saved":"\u2661 save";
   const k=kindOf(t);
   elFix.textContent = "Report";
@@ -1255,7 +1258,19 @@ setTimeout(()=>{ if(localStorage.getItem(LSW)!=="1") showWelcome(true); }, 600);
 document.getElementById("lanes").onclick=(e)=>{ const b=e.target.closest(".lane"); if(!b) return;
   lane=b.dataset.lane; localStorage.setItem(LSL,JSON.stringify(lane));
   document.querySelectorAll("#lanes .lane").forEach(x=>x.classList.toggle("on",x.dataset.lane===lane));
-  syncOpts(); rebuild(false); updateStats(); };
+  const before=queue[idx];
+  syncOpts(); rebuild(false); updateStats();
+  // v138 (Orion's note 2): switching lanes used to leave the sound and the tab title on a
+  // track the new lane hides. If what was playing is no longer in lane, stop it and hand
+  // the title back to the station instead of carrying the old track over.
+  if(before && !inLane(before) && !audio.paused){
+    wantPlay=false; userPause=true; clearAf(); audio.pause();
+    if(envRaf){ cancelAnimationFrame(envRaf); envRaf=0; }
+    if(typeof armed!=="undefined" && armed){ try{ armed.el.pause(); }catch(err){} armed=null; }
+    setIcon(false); setResume(false);
+    document.title="Hilands Radio";
+  }
+};
 function syncOpts(){
   const b=document.getElementById("unso");
   b.classList.toggle("on", unso);

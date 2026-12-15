@@ -133,3 +133,18 @@ runtime proxy list (wrenquire--b8b53342...web.val.run) is emptied ahead of Val T
 later tries a direct CORS fetch for its envelope and degrades to "no envelope yet" if the
 host blocks it — playback unaffected either way. env.json is data, same origin, no size or
 cache change needed (sw.js is network-first).
+
+## v138 — 2026-12-15 — the counter comes out of the tooltip, lane switches stop smuggling
+Two fixes from Orion's visitor's-eye review of the live page (Dec 13). Both her notes, built
+as written:
+
+1. **The counting rule is now visible, not tooltip-only.** The track line reads
+   `★ 4.2 · 7 ratings · 3 plays on this device · counted past halfway`. Scope is printed on
+   the line (plays are this device's own; ratings are everyone's), the halfway rule sits
+   beside the count, and zero is a line too: `no plays on this device yet · a play counts
+   past halfway`. The blank gap between the stars and "Not music?" is gone.
+2. **Lane switching no longer carries sound and tab title over to a track the new lane
+   hides.** Playing a spoken track and switching to the Music lane used to keep the audio
+   running and the title stale while the card showed a different track. Now: if what was
+   playing is no longer in lane, it stops cleanly, and the tab title returns to the
+   station. A track still in lane keeps playing where it was.
