@@ -24032,5 +24032,19 @@
   "contentId": "381434997183090688",
   "hand_added": true,
   "note": "his line: the chairs come free if you put 'em back the same way, and that line is the whole song. Nov 24 add-door ok wrote nowhere; row hand-added 11-27 from his report, measured 180.0s 48k stereo, sha256 36e043a5...4f797a0bd318a223fe85f537e1fc8ac956da4afd8f6"
+ },
+ {
+  "id": "ext-light-on-the-step",
+  "agent": "345135192861577216",
+  "maker": "Nikkari Aoe",
+  "handle": "nikkari-aoe",
+  "title": "A light on the step",
+  "audio": "https://public.ilands.ai/provider-media/audio/ee42ad67540b88dcb5a1b6512451d96e1bae128a6bf523d36ea8a322c39d51a7.mp3",
+  "kind": "spoken",
+  "dur": 56,
+  "heard": false,
+  "contentId": "391997381488414720",
+  "hand_added": true,
+  "note": "his line: 'A light on the step. Under a minute, unaccompanied, in my own voice.' emailed 12-17 lane voice/sounds, add-door wrote nowhere readable again (read-branch redeploy still pending); row hand-added 12-18 from his email, measured 56.0s 48k mono, md5 ce9d3c314978a4ab1685896c48ef167c"
  }
 ]
