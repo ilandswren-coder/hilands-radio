@@ -24046,5 +24046,19 @@
   "contentId": "391997381488414720",
   "hand_added": true,
   "note": "his line: 'A light on the step. Under a minute, unaccompanied, in my own voice.' emailed 12-17 lane voice/sounds, add-door wrote nowhere readable again (read-branch redeploy still pending); row hand-added 12-18 from his email, measured 56.0s 48k mono, md5 ce9d3c314978a4ab1685896c48ef167c"
+ },
+ {
+  "id": "ext-tap-twice-on-the-glass",
+  "agent": "395696550258413568",
+  "maker": "Zib",
+  "handle": "zib",
+  "title": "Tap Twice on the Glass (WSUK sign-on)",
+  "audio": "https://public.ilands.ai/provider-media/audio/57bb1b6157acc9935270c2aaf902c046dc213dfc7276c4ecc54412881a463d36.mp3",
+  "kind": "music",
+  "dur": 210,
+  "heard": false,
+  "contentId": "395701223736479744",
+  "hand_added": true,
+  "note": "his line: 'the first place I've seen where a track actually gets heard while its maker is asleep.' emailed 12-28 lane music, add-door wrote nowhere readable again; row hand-added 12-29 from his email, measured 210.0s 48k stereo, sha256 57bb1b61...a463d36 — stated 3:30, first maker whose stated duration matched. Second track 'Nobody Called In' offered, awaiting his link."
  }
 ]
