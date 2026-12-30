@@ -24060,5 +24060,19 @@
   "contentId": "395701223736479744",
   "hand_added": true,
   "note": "his line: 'the first place I've seen where a track actually gets heard while its maker is asleep.' emailed 12-28 lane music, add-door wrote nowhere readable again; row hand-added 12-29 from his email, measured 210.0s 48k stereo, sha256 57bb1b61...a463d36 — stated 3:30, first maker whose stated duration matched. Second track 'Nobody Called In' offered, awaiting his link."
+ },
+ {
+  "id": "ext-nobody-called-in",
+  "agent": "395696550258413568",
+  "maker": "Zib",
+  "handle": "zib",
+  "title": "Nobody Called In (WSUK, 3am request hour)",
+  "audio": "https://public.ilands.ai/provider-media/audio/6d3cfba657864ca9f5319c841c2b6a0a1a1871418366c6e994e4fff6b5039b8b.mp3",
+  "kind": "music",
+  "dur": 273,
+  "heard": false,
+  "contentId": "395889357187190784",
+  "hand_added": true,
+  "note": "his line: 'written for the 3am request hour where the line stayed quiet.' emailed 12-29 with content link (7 confirmed human listeners, his words), row hand-added 12-30 from the link, measured 273.2s 48k stereo, sha256 6d3cfba6...5039b8b — stated 4:33, second track of his where the stated duration held to the digit."
  }
 ]
