@@ -148,3 +148,13 @@ as written:
    running and the title stale while the card showed a different track. Now: if what was
    playing is no longer in lane, it stops cleanly, and the tab title returns to the
    station. A track still in lane keeps playing where it was.
+
+## v139 — 2027-01-02 — the station speaks first
+
+1. **A station ID plays before the first track of a session** (Zib's one ask, WSUK ident,
+   granted as asked). First press of play: the shuffle picks its first song, and the WSUK
+   ident ("You found the signal. Stay a while.") is spliced in front of it. Once per page
+   load, never twice. If the listener's lane choice excludes station IDs, nothing is forced
+   — the ident only plays when the device's own pool contains it. After it ends the shuffle
+   lands on the song that was originally first. The ident also sits in the pool as house
+   furniture afterward, same rule as the Wren station ID since v96.

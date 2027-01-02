@@ -693,8 +693,20 @@ function loudFactor(t){ if(!t) return 1; const c=norms[t.id]; if(c) return c;
   try{ localStorage.setItem(NORM_KEY,JSON.stringify(norms)); }catch(e){}
   return f; }
 function setVol(el,v,t){ try{ el.volume=Math.max(0,Math.min(1, v*loudFactor(t))); }catch(e){} }
+let identDone=false;   // v139: the WSUK ident plays before the first track of a session, once per page load
 function playCurrent(){
-  const t=queue[idx]; if(!t) return;
+  let t=queue[idx]; if(!t) return;
+  // v139 (Zib's one ask, unchanged from his first email): "If a stranger lands on a row I
+  // want them to hear a station before they hear a song." The ident is spliced in front of
+  // whatever the shuffle picked first, once per page load, and only if the listener's own
+  // pool contains it (lane choice is respected — a speech-muted device never gets forced).
+  // Splicing into the queue (not swapping src) keeps stats, the crossfade arming, and the
+  // ended handler pointed at the right rows; after the ident ends, next() lands on the
+  // track that was originally first. As kind:station-id it stays house furniture in the
+  // pool afterward, same as the Wren station ID since v96.
+  if(!identDone){ identDone=true;
+    const it=TRACKS.find(x=>x.id==="ext-zib-wsuk-ident");
+    if(it && t.id!==it.id && pool().some(x=>x.id===it.id)){ queue.splice(idx,0,it); t=it; } }
   // grace: land back on a track within 15s of leaving it -> the skip is refunded
   // and this return is not counted as an extra play.
   const back = recentLeft[t.id];
